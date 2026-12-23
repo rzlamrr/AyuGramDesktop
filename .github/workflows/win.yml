@@ -294,7 +294,11 @@ jobs:
           -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON ^
           %CONFIGURE_EXTRA%
 
-          cmake --build ..\out --config %BUILD_CONFIG% --parallel
+          rem Cap compiler processes, the runner runs out of memory otherwise.
+          cmake --build ..\out --config %BUILD_CONFIG% --parallel -- ^
+          /p:UseMultiToolTask=true ^
+          /p:EnforceProcessCountAcrossBuilds=true ^
+          /p:CL_MPCount=2
 
       - name: Move artifact.
         shell: pwsh
