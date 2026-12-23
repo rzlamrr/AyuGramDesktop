@@ -2076,14 +2076,15 @@ winarm:
 win:
     cargo new --lib --vcs none tdesktop_rust
     cd tdesktop_rust
+    copy ..\\wallet-engine\\Cargo.lock Cargo.lock
     echo pub use ::tlottie;> src\\lib.rs
     echo pub use ::wallet_engine;>> src\\lib.rs
     echo pub use ::tinyasr;>> src\\lib.rs
     echo pub use ::tinylid;>> src\\lib.rs
     echo pub use ::tmath_c;>> src\\lib.rs
     echo pub use ::tmarkdown_c;>> src\\lib.rs
-    cargo add --path ..\\tlottie --features c-api
     cargo add --path ..\\wallet-engine
+    cargo add --path ..\\tlottie --features c-api
     cargo add --path ..\\tinyasr --features c-api
     cargo add --path ..\\tinylid --features c-api
     cargo add --path ..\\tmath\\ffi
@@ -2122,9 +2123,10 @@ mac:
     export PATH=$CARGO_HOME/bin:$PATH
     cargo new --lib --vcs none tdesktop_rust
     cd tdesktop_rust
+    cp ../wallet-engine/Cargo.lock Cargo.lock
     printf 'pub use ::tlottie;\\npub use ::wallet_engine;\\npub use ::tinyasr;\\npub use ::tinylid;\\npub use ::tmath_c;\\npub use ::tmarkdown_c;\\n' > src/lib.rs
-    cargo add --path ../tlottie --features c-api
     cargo add --path ../wallet-engine
+    cargo add --path ../tlottie --features c-api
     cargo add --path ../tinyasr --features c-api
     cargo add --path ../tinylid --features c-api
     cargo add --path ../tmath/ffi
