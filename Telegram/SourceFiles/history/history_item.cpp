@@ -3322,7 +3322,7 @@ void HistoryItem::indexAsNewItem() {
 }
 
 void HistoryItem::addToSharedMediaIndex() {
-	if (isRegular()) {
+	if (isRegular() && !_deleted) {
 		if (const auto types = sharedMediaTypes()) {
 			_history->session().storage().add(Storage::SharedMediaAddNew(
 				_history->peer->id,
@@ -3344,7 +3344,7 @@ void HistoryItem::addToSharedMediaIndex() {
 }
 
 void HistoryItem::removeFromSharedMediaIndex() {
-	if (isRegular()) {
+	if (isRegular() && !_deleted) {
 		if (const auto types = sharedMediaTypes()) {
 			_history->session().storage().remove(
 				Storage::SharedMediaRemoveOne(
@@ -4419,6 +4419,7 @@ void HistoryItem::setPostAuthor(const QString &postAuthor) {
 }
 
 void HistoryItem::setDeleted() {
+	removeFromSharedMediaIndex();
 	_deleted = true;
 	_deletedAnimated = true;
 
