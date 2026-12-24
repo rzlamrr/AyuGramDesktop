@@ -45,7 +45,7 @@ const auto kRows = int(kIcons.size()) / IconPicker::kColumns
 void ApplyIcon() {
 #ifdef Q_OS_WIN
 	AyuAssets::loadAppIco();
-	reloadAppIconFromTaskBar();
+	reloadAppIconFromTaskBar(true);
 #endif // Q_OS_WIN
 
 	Window::OverrideApplicationIcon(AyuAssets::currentAppLogo());

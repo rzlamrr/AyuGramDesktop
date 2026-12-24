@@ -35,7 +35,15 @@ void ProcessIcon(const QString &shortcut, const QString &iconPath) {
 	const auto shortcutPath = shortcut.toStdWString();
 	if (SUCCEEDED(persistFile->Load(shortcutPath.c_str(), STGM_READWRITE))) {
 		shellLink->SetIconLocation(iconPath.toStdWString().c_str(), 0);
-		persistFile->Save(shortcutPath.c_str(), TRUE);
+		if (SUCCEEDED(persistFile->Save(shortcutPath.c_str(), TRUE))) {
+			// SHCNF_PATHW needs native separators.
+			const auto native = QDir::toNativeSeparators(shortcut);
+			SHChangeNotify(
+				SHCNE_UPDATEITEM,
+				SHCNF_PATHW,
+				native.toStdWString().c_str(),
+				nullptr);
+		}
 	}
 }
 
@@ -140,14 +148,17 @@ void ProcessNewShortcuts(const QString &iconPath) {
 
 } // namespace
 
-void reloadAppIconFromTaskBar() {
+void reloadAppIconFromTaskBar(bool flushIconCache) {
 	const auto iconPath = AyuAssets::appIcoPath();
 
 	ProcessNewPinned(iconPath);
 	ProcessNewShortcuts(iconPath);
 	ProcessLegacy(iconPath);
 
-	SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+	if (flushIconCache) {
+		// Redraws every desktop icon, so only on an explicit icon change.
+		SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+	}
 }
 
 #endif // Q_OS_WIN
