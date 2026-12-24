@@ -204,6 +204,7 @@ void FiltersMenu::setup() {
 			-1,
 			{ TextWithEntities{ tr::lng_filters_setup(tr::now) } },
 			Ui::FilterIcon::Edit);
+		_setup->setVisible(!_session->session().isBot());
 		if (_favorite) {
 			_favorite = nullptr;
 			updateFavorite();
@@ -475,6 +476,7 @@ void FiltersMenu::setupList() {
 		-1,
 		{ TextWithEntities{ tr::lng_filters_setup(tr::now) } },
 		Ui::FilterIcon::Edit);
+	_setup->setVisible(!_session->session().isBot());
 	_reorder = std::make_unique<Ui::VerticalLayoutReorder>(_list, &_scroll);
 
 	_reorder->updates(
@@ -802,11 +804,14 @@ void FiltersMenu::showMenu(QPoint position, FilterId id) {
 		i->second.get(),
 		st::popupMenuWithIcons);
 	const auto addAction = Ui::Menu::CreateAddActionCallback(_popupMenu);
+	const auto bot = _session->session().isBot();
 	if (id) {
-		addAction(
-			tr::lng_filters_context_edit(tr::now),
-			crl::guard(&_outer, [=] { EditExistingFilter(_session, id); }),
-			&st::menuIconEdit);
+		if (!bot) {
+			addAction(
+				tr::lng_filters_context_edit(tr::now),
+				crl::guard(&_outer, [=] { EditExistingFilter(_session, id); }),
+				&st::menuIconEdit);
+		}
 
 		auto filteredChats = [=] {
 			return _session->session().data().chatsFilters().chatsList(id);
@@ -817,19 +822,26 @@ void FiltersMenu::showMenu(QPoint position, FilterId id) {
 			std::move(filteredChats),
 			addAction);
 
-		addAction({
-			.text = tr::lng_filters_context_remove(tr::now),
-			.handler = crl::guard(&_outer, [=, this] {
-				_removeApi.request(base::make_weak(&_outer), _session, id);
-			}),
-			.icon = &st::menuIconDeleteAttention,
-			.isAttention = true,
-		});
+		if (!bot) {
+			addAction({
+				.text = tr::lng_filters_context_remove(tr::now),
+				.handler = crl::guard(&_outer, [=, this] {
+					_removeApi.request(
+						base::make_weak(&_outer),
+						_session,
+						id);
+				}),
+				.icon = &st::menuIconDeleteAttention,
+				.isAttention = true,
+			});
+		}
 	} else {
-		addAction(
-			tr::lng_filters_setup_menu(tr::now),
-			crl::guard(&_outer, [=] { openFiltersSettings(); }),
-			&st::menuIconEdit);
+		if (!bot) {
+			addAction(
+				tr::lng_filters_setup_menu(tr::now),
+				crl::guard(&_outer, [=] { openFiltersSettings(); }),
+				&st::menuIconEdit);
+		}
 
 		MarkAsReadMenu::AddChatListAction(
 			_session,

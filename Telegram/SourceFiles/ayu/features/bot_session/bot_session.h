@@ -119,6 +119,9 @@ private:
 
 };
 
+// Cloud folders are refused for bots, these stand in for them.
+[[nodiscard]] QVector<MTPDialogFilter> BotChatFilters();
+
 // Methods the server answers with BOT_METHOD_INVALID.
 [[nodiscard]] base::flat_set<mtpTypeId> BotRejectedRequests();
 

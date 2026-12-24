@@ -11,10 +11,12 @@
 #include "base/unixtime.h"
 #include "core/version.h"
 #include "data/data_channel.h"
+#include "data/data_chat_filters.h"
 #include "data/data_histories.h"
 #include "data/data_session.h"
 #include "history/history.h"
 #include "history/history_item.h"
+#include "lang/lang_keys.h"
 #include "main/main_account.h"
 #include "main/main_session.h"
 #include "storage/serialize_peer.h"
@@ -903,6 +905,44 @@ base::flat_set<mtpTypeId> BotRejectedRequests() {
 		mtpTypeId(mtpc_stories_getPinnedStories),
 		mtpTypeId(mtpc_stories_getStoriesArchive),
 		mtpTypeId(mtpc_upload_getWebFile),
+	};
+}
+
+QVector<MTPDialogFilter> BotChatFilters() {
+	using Flag = Data::ChatFilter::Flag;
+	const auto folder = [](
+			FilterId id,
+			const QString &title,
+			const QString &icon,
+			Data::ChatFilter::Flags flags) {
+		return Data::ChatFilter(
+			id,
+			{ TextWithEntities{ title } },
+			icon,
+			std::nullopt, // colorIndex
+			flags,
+			{}, // always
+			{}, // pinned
+			{} // never
+		).tl();
+	};
+	return {
+		MTP_dialogFilterDefault(),
+		folder(
+			2,
+			tr::lng_filters_name_people(tr::now),
+			u"\U0001F464"_q,
+			Flag::Contacts | Flag::NonContacts | Flag::Bots),
+		folder(
+			3,
+			tr::lng_filters_type_groups(tr::now),
+			u"\U0001F465"_q,
+			Flag::Groups),
+		folder(
+			4,
+			tr::lng_filters_type_channels(tr::now),
+			u"\U0001F4E2"_q,
+			Flag::Channels),
 	};
 }
 
