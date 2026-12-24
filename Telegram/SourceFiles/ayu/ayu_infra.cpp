@@ -7,6 +7,7 @@
 #include "ayu/ayu_infra.h"
 
 #include "ayu/data/ayu_database.h"
+#include "ayu/features/streamer_mode/streamer_mode.h"
 #include "ayu/features/translator/ayu_translator.h"
 #include "ayu/ui/ayu_logo.h"
 #include "ayu/utils/rc_manager.h"
@@ -68,6 +69,10 @@ void InitIcon() {
 #endif
 }
 
+void InitStreamerMode() {
+	AyuFeatures::StreamerMode::init();
+}
+
 } // namespace
 
 void init() {
@@ -78,6 +83,7 @@ void init() {
 	InitWorker();
 	InitRCManager();
 	InitTranslator();
+	InitStreamerMode();
 }
 
 } // namespace AyuInfra
