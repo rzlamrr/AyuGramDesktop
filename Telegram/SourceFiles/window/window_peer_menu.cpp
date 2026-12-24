@@ -563,6 +563,9 @@ void Filler::addToggleTopicClosed() {
 }
 
 void Filler::addTogglePin() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if ((!_sublist && !_peer) || (_topic && !_topic->canTogglePinned())) {
 		return;
 	} else if (_request.section == Section::SubsectionTabsMenu
@@ -606,6 +609,9 @@ void Filler::addTogglePin() {
 }
 
 void Filler::addToggleMuteSubmenu(bool addSeparator) {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (!_thread
 		|| _thread->peer()->isSelf()
 		|| _thread->asSublist()
@@ -678,6 +684,9 @@ void Filler::addInfo() {
 }
 
 void Filler::addPostStory() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (!_peer
 		|| _topic
 		|| _sublist
@@ -692,6 +701,9 @@ void Filler::addPostStory() {
 }
 
 void Filler::addStoryDrafts() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (!_peer || _topic || _sublist || !_peer->isSelf()) {
 		return;
 	}
@@ -702,6 +714,9 @@ void Filler::addStoryDrafts() {
 }
 
 void Filler::addStoryArchive() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto channel = _peer ? _peer->asChannel() : nullptr;
 	if (!channel || !channel->canEditStories()) {
 		return;
@@ -718,6 +733,9 @@ void Filler::addStoryArchive() {
 }
 
 void Filler::addToggleFolder() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto controller = _controller;
 	const auto history = _request.key.history();
 	if (_topic
@@ -750,6 +768,9 @@ void Filler::addToggleFolder() {
 }
 
 void Filler::addToggleUnreadMark() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto peer = _peer;
 	const auto unread = MarkAsReadMenu::IsUnreadThread(_thread);
 	const auto history = _request.key.history();
@@ -871,6 +892,9 @@ void Filler::addUngroup() {
 }
 
 void Filler::addToggleArchive() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (!_peer
 		|| _topic
 		|| _request.section == Section::SubsectionTabsMenu) {
@@ -905,6 +929,9 @@ void Filler::addToggleArchive() {
 }
 
 void Filler::addClearHistory() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (_topic || _peer->isMonoforum()) {
 		return;
 	}
@@ -925,6 +952,9 @@ void Filler::addClearHistory() {
 }
 
 void Filler::addDeleteChat() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (_topic || (!_sublist && _peer->isChannel())) {
 		return;
 	}
@@ -956,6 +986,9 @@ void Filler::addLeaveChat() {
 }
 
 void Filler::addJoinChat() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto channel = _peer->asChannel();
 	if (_topic || !channel || channel->amIn()) {
 		return;
@@ -969,6 +1002,9 @@ void Filler::addJoinChat() {
 }
 
 void Filler::addBlockUser() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto user = _peer->asUser();
 	if (!user
 		|| user->isInaccessible()
@@ -1116,6 +1152,9 @@ void Filler::addDirectMessages() {
 }
 
 void Filler::addExportChat() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (!_peer->canExportChatHistory()) {
 		return;
 	}
@@ -1147,6 +1186,9 @@ void Filler::addTranslate() {
 }
 
 void Filler::addReport() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto chat = _peer->asChat();
 	const auto channel = _peer->asChannel();
 	if (_topic
@@ -1162,6 +1204,9 @@ void Filler::addReport() {
 }
 
 void Filler::addNewContact() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto user = _peer->asUser();
 	if (!user
 		|| user->isContact()
@@ -1196,6 +1241,9 @@ void Filler::addShareContact() {
 }
 
 void Filler::addEditContact() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto user = _peer->asUser();
 	if (!user || !user->isContact() || user->isSelf()) {
 		return;
@@ -1214,6 +1262,9 @@ void Filler::addEditContact() {
 }
 
 void Filler::addBotToGroup() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto user = _peer->asUser();
 	if (!user) {
 		return;
@@ -1232,6 +1283,9 @@ void Filler::addBotToGroup() {
 }
 
 void Filler::addNewMembers() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto chat = _peer->asChat();
 	const auto channel = _peer->asChannel();
 	if ((!chat || !chat->canAddMembers())
@@ -1251,6 +1305,9 @@ void Filler::addNewMembers() {
 }
 
 void Filler::addDeleteContact() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto user = _peer->asUser();
 	if (!user || !user->isContact() || user->isSelf()) {
 		return;
@@ -1344,6 +1401,9 @@ void Filler::addManageChat() {
 }
 
 void Filler::addBoostChat() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (const auto channel = _peer->asChannel()) {
 		if (channel->isMonoforum()) {
 			return;
@@ -1361,6 +1421,9 @@ void Filler::addBoostChat() {
 }
 
 void Filler::addViewStatistics() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (const auto channel = _peer->asChannel()) {
 		if (channel->isMonoforum()) {
 			return;
@@ -1485,6 +1548,9 @@ void Filler::addCreatePoll() {
 }
 
 void Filler::addCreateTodoList() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (skipCreateActions()) {
 		return;
 	}
@@ -1701,6 +1767,9 @@ void Filler::addToggleNoForwards() {
 }
 
 void Filler::addTTLSubmenu(bool addSeparator) {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (_thread->asTopic() || !_peer || _peer->isMonoforum()) {
 		return; // #TODO later forum
 	}
@@ -1721,6 +1790,9 @@ void Filler::addTTLSubmenu(bool addSeparator) {
 }
 
 void Filler::addSendGift() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	const auto user = _peer->asUser();
 	const auto channel = _peer->asBroadcast();
 	if (!user && !channel) {
@@ -1748,6 +1820,9 @@ void Filler::addSendGift() {
 }
 
 void Filler::addSendMoney() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	if (const auto user = _peer->asUser()) {
 		AddSendMoneyAction(_controller, user, _addAction);
 	}
@@ -1929,6 +2004,9 @@ void Filler::fillChatsListActions() {
 }
 
 void Filler::addVideoChat() {
+	if (_controller->session().isBot()) {
+		return;
+	}
 	auto test = Ui::PopupMenu(nullptr);
 	FillVideoChatMenu(
 		_controller,

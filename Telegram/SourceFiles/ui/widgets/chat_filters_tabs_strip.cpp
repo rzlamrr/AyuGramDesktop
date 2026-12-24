@@ -88,11 +88,14 @@ void ShowMenu(
 	const auto addAction = Ui::Menu::CreateAddActionCallback(
 		state->menu.get());
 
+	const auto bot = session->isBot();
 	if (id) {
-		addAction(
-			tr::lng_filters_context_edit(tr::now),
-			[=] { EditExistingFilter(controller, id); },
-			&st::menuIconEdit);
+		if (!bot) {
+			addAction(
+				tr::lng_filters_context_edit(tr::now),
+				[=] { EditExistingFilter(controller, id); },
+				&st::menuIconEdit);
+		}
 
 		MarkAsReadMenu::AddChatListAction(
 			controller,
@@ -103,12 +106,14 @@ void ShowMenu(
 		auto showRemoveBox = [=] {
 			state->removeApi.request(base::make_weak(parent), controller, id);
 		};
-		addAction({
-			.text = tr::lng_filters_context_remove(tr::now),
-			.handler = std::move(showRemoveBox),
-			.icon = &st::menuIconDeleteAttention,
-			.isAttention = true,
-		});
+		if (!bot) {
+			addAction({
+				.text = tr::lng_filters_context_remove(tr::now),
+				.handler = std::move(showRemoveBox),
+				.icon = &st::menuIconDeleteAttention,
+				.isAttention = true,
+			});
+		}
 	} else {
 		auto openFiltersSettings = [=] {
 			const auto filters = &session->data().chatsFilters();
@@ -123,10 +128,12 @@ void ShowMenu(
 				}, parent->lifetime());
 			}
 		};
-		addAction(
-			tr::lng_filters_setup_menu(tr::now),
-			std::move(openFiltersSettings),
-			&st::menuIconEdit);
+		if (!bot) {
+			addAction(
+				tr::lng_filters_setup_menu(tr::now),
+				std::move(openFiltersSettings),
+				&st::menuIconEdit);
+		}
 
 		MarkAsReadMenu::AddChatListAction(
 			controller,

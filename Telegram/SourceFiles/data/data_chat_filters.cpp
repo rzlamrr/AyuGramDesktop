@@ -27,6 +27,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 // AyuGram includes
 #include "ayu/ayu_settings.h"
+#include "ayu/features/bot_session/bot_session.h"
 
 
 namespace Data {
@@ -469,6 +470,10 @@ void ChatFilters::reload() {
 }
 
 void ChatFilters::load(bool force) {
+	if (_owner->session().isBot()) {
+		received(Ayu::BotChatFilters());
+		return;
+	}
 	if (_loadRequestId && !force) {
 		return;
 	}
