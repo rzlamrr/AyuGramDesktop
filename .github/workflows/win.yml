@@ -128,7 +128,6 @@ jobs:
           "BUILD_CONFIG=$(if ($env:BUILD_KIND -eq 'release') { 'Release' } else { 'Debug' })" >> $env:GITHUB_ENV
           $configureArch = switch ($env:BUILD_ARCH) { 'x64_x86' { 'x86' } 'arm64' { 'arm' } default { 'x64' } }
           "CONFIGURE_ARCH=$configureArch" >> $env:GITHUB_ENV
-          "CONFIGURE_EXTRA=$(if ($env:BUILD_KIND -eq 'release') { '' } else { '-D CMAKE_MSVC_DEBUG_INFORMATION_FORMAT=' })" >> $env:GITHUB_ENV
 
       - name: Get repository name.
         shell: bash
@@ -292,7 +291,7 @@ jobs:
           -D TDESKTOP_API_HASH=%API_HASH% ^
           -D CMAKE_CONFIGURATION_TYPES=%BUILD_CONFIG% ^
           -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON ^
-          %CONFIGURE_EXTRA%
+          -D CMAKE_MSVC_DEBUG_INFORMATION_FORMAT=
 
           rem Cap compiler processes, the runner runs out of memory otherwise.
           cmake --build ..\out --config %BUILD_CONFIG% --parallel -- ^
